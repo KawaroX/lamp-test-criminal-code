@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "id": "adult_criminal_responsibility",
+      "facts": ["person(zhang)", "age(zhang, 25)", "criminal_act(zhang, theft)"],
+      "expected": ["criminal_responsible(zhang)"],
+      "unexpected": ["no_liability(zhang)"]
+    },
+    {
+      "id": "minor_serious_crime",
+      "facts": ["person(li)", "age(li, 15)", "criminal_act(li, intentional_homicide)", "serious_crime(intentional_homicide)"],
+      "expected": ["criminal_responsible(li)", "reduced_liability(li)"],
+      "unexpected": ["no_liability(li)"]
+    },
+    {
+      "id": "child_no_liability",
+      "facts": ["person(wang)", "age(wang, 12)", "criminal_act(wang, theft)"],
+      "expected": ["no_liability(wang)"],
+      "unexpected": ["criminal_responsible(wang)"]
+    }
+  ]
+}

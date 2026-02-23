@@ -1,0 +1,21 @@
+{
+  "name": "criminal-code",
+  "version": "2.0.0",
+  "description": "Criminal responsibility determination based on Chinese Criminal Law",
+  "rules": ["rules/main.lp"],
+  "tags": ["criminal", "liability", "chinese-law"],
+  "load_before": ["civil-code"],
+  "depends_on": [],
+  "conflicts": [],
+  "load_after": [],
+  "inputs": [
+    {"name": "person_age", "type": "integer", "required": true, "description": "Age of the person"},
+    {"name": "criminal_act", "type": "atom", "required": true, "description": "Type of criminal act"}
+  ],
+  "outputs": [
+    {"predicate": "criminal_responsible", "arity": 1, "description": "Person is criminally responsible"},
+    {"predicate": "reduced_liability", "arity": 1, "description": "Person has reduced criminal liability"},
+    {"predicate": "no_liability", "arity": 1, "description": "Person has no criminal liability"}
+  ],
+  "tests": "./tests"
+}
